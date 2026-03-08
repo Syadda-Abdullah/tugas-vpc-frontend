@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tugas VPC AWS - Nadella</title>
+    <style> body { font-family: Arial; text-align: center; margin-top: 50px; } </style>
+</head>
+<body>
+    <h1>Aplikasi Frontend Public - Versi CI/CD Berhasil!</h1>
+    <p>Mencoba mengambil data dari Backend Privat...</p>
+    <div id="hasil" style="padding: 20px; background: #e0f7fa; border-radius: 10px; display: inline-block;">
+        Loading...
+    </div>
+
+    <script>
+        // Javascript ini meminta Nginx untuk mengambilkan data dari Backend
+        fetch('/api/data.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('hasil').innerHTML = 
+                "<strong>Status:</strong> " + data.status + "<br><br>" + 
+                "<strong>Pesan:</strong> " + data.pesan;
+            })
+            .catch(error => {
+                document.getElementById('hasil').innerHTML = "<span style='color:red'>Gagal mengambil data dari Backend!</span>";
+            });
+    </script>
+</body>
+</html>
